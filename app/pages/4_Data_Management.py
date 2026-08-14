@@ -2,15 +2,18 @@ import os
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Data Management | EMIPredict AI", page_icon=":card_index_dividers:", layout="wide")
-st.title("Data Management")
-st.caption("Lightweight CRUD interface over the applicant dataset. Session-local, doesn't persist to disk.")
+st.set_page_config(page_title="Data Management | EMIPredict AI", page_icon="🗂️", layout="wide")
+st.title("🗂️ Data Management")
+st.caption("Lightweight CRUD interface over the applicant dataset (session-local; does not persist to disk).")
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "EMI_dataset_clean.csv")
+DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+FULL_PATH = os.path.join(DATA_DIR, "EMI_dataset_clean.csv")
+SAMPLE_PATH = os.path.join(DATA_DIR, "EMI_dataset_clean_sample.csv")
 
 if "df_session" not in st.session_state:
-    if os.path.exists(DATA_PATH):
-        st.session_state.df_session = pd.read_csv(DATA_PATH).head(2000).reset_index(drop=True)
+    path = FULL_PATH if os.path.exists(FULL_PATH) else SAMPLE_PATH
+    if os.path.exists(path):
+        st.session_state.df_session = pd.read_csv(path).head(2000).reset_index(drop=True)
     else:
         st.session_state.df_session = pd.DataFrame()
 
