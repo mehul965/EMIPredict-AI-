@@ -3,21 +3,25 @@ import pandas as pd
 import streamlit as st
 import plotly.express as px
 
-st.set_page_config(page_title="Explore Data | EMIPredict AI", page_icon=":bar_chart:", layout="wide")
-st.title("Explore the Dataset")
+st.set_page_config(page_title="Explore Data | EMIPredict AI", page_icon="📊", layout="wide")
+st.title("📊 Explore the Dataset")
 
-DATA_PATH = os.path.join(os.path.dirname(__file__), "..", "..", "data", "EMI_dataset_clean.csv")
+DATA_DIR = os.path.join(os.path.dirname(__file__), "..", "..", "data")
+FULL_PATH = os.path.join(DATA_DIR, "EMI_dataset_clean.csv")
+SAMPLE_PATH = os.path.join(DATA_DIR, "EMI_dataset_clean_sample.csv")
 
 
 @st.cache_data
 def load_data():
-    return pd.read_csv(DATA_PATH)
-
-
+    path = FULL_PATH if os.path.exists(FULL_PATH) else SAMPLE_PATH
+    return pd.read_csv(path), path
 try:
-    df = load_data()
+    df, used_path = load_data()
+    if used_path == SAMPLE_PATH:
+        st.info("Showing a 20,000-row sample (full 400K dataset isn't bundled in this deployment).", icon="ℹ️")
 except FileNotFoundError:
-    st.error("Cleaned dataset not found. Run `python src/preprocessing.py` first.")
+    st.error("No dataset found. Run `python src/preprocessing.py` first, or ensure "
+              "`data/EMI_dataset_clean_sample.csv` is present in the repo.")
     st.stop()
 
 st.caption(f"{len(df):,} records · {df.shape[1]} columns")
@@ -58,7 +62,7 @@ with tab3:
                      "current_emi_amount", "requested_amount", "max_monthly_emi"]
     corr = df_f[numeric_cols].corr()
     fig5 = px.imshow(corr, text_auto=".2f", color_continuous_scale="RdBu_r",
-                      title="Correlation Matrix - Key Financial Variables")
+                      title="Correlation Matrix — Key Financial Variables")
     st.plotly_chart(fig5, use_container_width=True)
 
 st.subheader("Raw Data Sample")
