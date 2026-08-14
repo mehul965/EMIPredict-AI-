@@ -1,0 +1,24 @@
+EMIPredict AI — EDA Summary
+==============================
+Total records analysed: 400,000
+Eligibility class balance:
+emi_eligibility
+Not_Eligible    0.621
+High_Risk       0.216
+Eligible        0.164
+
+Mean credit score by eligibility:
+emi_eligibility
+Eligible        721.2
+High_Risk       637.5
+Not_Eligible    634.1
+
+Mean max_monthly_emi by scenario:
+emi_scenario
+E-commerce Shopping EMI    14141.9
+Education EMI              14168.7
+Home Appliances EMI        14116.1
+Personal Loan EMI          14127.7
+Vehicle EMI                14194.0
+
+Correlation of credit_score with max_monthly_emi: 0.109

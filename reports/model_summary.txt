@@ -1,0 +1,11 @@
+Classification results (validation set):
+  LogisticRegression: accuracy=0.8430 f1_macro=0.7862
+  RandomForestClassifier: accuracy=0.9677 f1_macro=0.9551
+  XGBoostClassifier: accuracy=0.9861 f1_macro=0.9814
+  BEST: XGBoostClassifier
+
+Regression results (validation set):
+  LinearRegression: rmse=1666.1 r2=0.9817
+  RandomForestRegressor: rmse=498.1 r2=0.9984
+  XGBoostRegressor: rmse=466.5 r2=0.9986
+  BEST: XGBoostRegressor
